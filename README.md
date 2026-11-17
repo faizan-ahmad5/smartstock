@@ -14,3 +14,5 @@ Manage products, suppliers, inventory, and orders.
 - Git and GitHub
 - Docker
 - GitHub Actions
+
+FAIZAN AHMAD KHAN
