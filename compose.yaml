@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smartstock
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: hello@123
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d smartstock"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./server
+    ports:
+      - "4000:4000"
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: appuser
+      PGPASSWORD: hello@123
+      PGDATABASE: smartstock
+      PORT: 4000
+      NODE_ENV: development
+      CLIENT_ORIGIN: "http://localhost:5173"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api

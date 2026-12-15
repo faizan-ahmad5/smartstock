@@ -1,4 +1,4 @@
-const API_BASE = "/api";
+const API_BASE = "http://localhost:4000/api";
 
 export type Product = {
   product_id: string;
